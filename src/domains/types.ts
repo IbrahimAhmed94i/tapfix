@@ -23,6 +23,8 @@ export type Domain = {
   label: string;
   accent: string;
   distance: number; // بعد الكاميرا
+  floorY: number; // مستوى الأرضية في المشهد
+  height: number; // ارتفاع المجسم (لحركة مسح الأشعة)
   shell: Placed[]; // الهيكل الخارجي: بيبقى شفاف في وضع الأشعة
   parts: Part[];
 };

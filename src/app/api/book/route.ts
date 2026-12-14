@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { quote } from "@/lib/pricing";
-import { admin } from "@/lib/supabase";
+import { admin, hasDb } from "@/lib/supabase";
 
 const Body = z.object({
   domainId: z.string(),
@@ -23,6 +23,9 @@ export async function POST(req: Request) {
   const start = new Date(b.startsAt);
   if (start.getTime() < Date.now() + 30 * 60_000) return NextResponse.json({ error: "اختار ميعاد بعد نص ساعة على الأقل" }, { status: 400 });
   const end = new Date(start.getTime() + q.minutes * 60_000);
+
+  if (!hasDb())
+    return NextResponse.json({ id: crypto.randomUUID(), total: q.total, minutes: q.minutes, demo: true });
 
   const sb = admin();
   const centerId = process.env.DEMO_CENTER_ID!;

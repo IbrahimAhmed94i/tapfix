@@ -4,6 +4,8 @@ export const phone: Domain = {
   id: "phone",
   label: "موبايل",
   accent: "#22d3ee",
+  floorY: -2.1,
+  height: 4.2,
   distance: 6,
   shell: [{ shape: { t: "box", size: [1.6, 3.2, 0.18] }, pos: [0, 0, 0], color: "#1b2230" }],
   parts: [

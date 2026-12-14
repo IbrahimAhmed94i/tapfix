@@ -4,6 +4,8 @@ export const car: Domain = {
   id: "car",
   label: "عربية",
   accent: "#fb923c",
+  floorY: -0.25,
+  height: 2,
   distance: 7,
   shell: [
     { shape: { t: "box", size: [3.2, 0.7, 1.5] }, pos: [0, 0.5, 0], color: "#1f2937" },
